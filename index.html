@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Citadel — Your Dream College Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- PAGE TRANSITION -->
+<div id="page-transition">
+  <div class="pt-layer"></div>
+  <div class="pt-logo">
+    <div class="pt-logo-icon">🏰</div>
+    The Citadel
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+  <div class="login-bg-blobs">
+    <div class="login-blob lb1"></div>
+    <div class="login-blob lb2"></div>
+    <div class="login-blob lb3"></div>
+  </div>
+
+  <!-- LOGIN CARD -->
+  <div class="login-card" id="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏰</div>
+      <span class="login-brand-name">The Citadel</span>
+    </div>
+
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-sub">Your dream college roadmap awaits. Sign in to continue your journey.</p>
+
+    <div class="login-field">
+      <label class="login-label" for="login-email">Email Address</label>
+      <input class="login-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="login-password">Password</label>
+      <div class="pw-wrapper">
+        <input class="login-input" id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')doLogin()" />
+        <span class="pw-toggle" id="pw-toggle" onclick="togglePw()">👁</span>
+      </div>
+    </div>
+
+    <span class="login-forgot" onclick="showToast('Password reset link sent to your email!','📧')">Forgot password?</span>
+
+    <button class="login-btn" id="login-btn" onclick="doLogin()">
+      <span id="login-btn-text">Sign In →</span>
+    </button>
+
+    <div class="login-divider">or</div>
+
+    <button class="login-guest-btn" onclick="enterAsGuest()">
+      👤 Continue as Guest
+    </button>
+
+    <div class="login-error" id="login-error"></div>
+
+    <p class="login-footer-text">
+      Don't have an account? <a onclick="showSignup()">Create one →</a>
+    </p>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <div class="login-card" id="signup-card" style="display:none;">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏰</div>
+      <span class="login-brand-name">The Citadel</span>
+    </div>
+
+    <h2 class="login-title">Create account</h2>
+    <p class="login-sub">Join thousands of students mapping their college journey.</p>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-name">Full Name</label>
+      <input class="login-input" id="signup-name" type="text" placeholder="Your full name" autocomplete="name" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-email">Email Address</label>
+      <input class="login-input" id="signup-email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-password">Password</label>
+      <div class="pw-wrapper">
+        <input class="login-input" id="signup-password" type="password" placeholder="Create a password" autocomplete="new-password"
+          onkeydown="if(event.key==='Enter')doSignup()" />
+        <span class="pw-toggle" id="signup-pw-toggle" onclick="toggleSignupPw()">👁</span>
+      </div>
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-stream">Your Stream</label>
+      <select class="login-input" id="signup-stream" style="cursor:pointer;">
+        <option value="">— Select your stream —</option>
+        <option value="PCM">PCM — Science Non-Medical</option>
+        <option value="PCB">PCB — Science Medical</option>
+        <option value="Commerce">Commerce — Business &amp; Finance</option>
+        <option value="Humanities">Humanities — Arts &amp; Social Sciences</option>
+      </select>
+    </div>
+
+    <button class="login-btn" id="signup-btn" onclick="doSignup()">
+      <span id="signup-btn-text">Create Account →</span>
+    </button>
+
+    <div class="login-divider">or</div>
+
+    <button class="login-guest-btn" onclick="enterAsGuest()">
+      👤 Continue as Guest
+    </button>
+
+    <div class="login-error" id="signup-error"></div>
+
+    <p class="login-footer-text">
+      Already have an account? <a onclick="showLogin()">Sign in →</a>
+    </p>
+  </div>
+</div>
+
+<!-- DOODLE CANVAS -->
+<canvas id="doodle-canvas"></canvas>
+
+<!-- SCROLL BAR -->
+<div class="scroll-bar" id="scroll-bar"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-brand" onclick="scrollToSection('hero')">
+    <div class="nav-brand-icon">🏰</div>
+    The Citadel
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('streams')">Streams</a></li>
+    <li><a onclick="scrollToSection('steps')">How It Works</a></li>
+    <li><a onclick="scrollToSection('counselling')">Counselling</a></li>
+    <li><a onclick="scrollToSection('exam-search')">Exam Search</a></li>
+    <li><a onclick="scrollToSection('scholarship-search-section')">Scholarships</a></li>
+    <li><a onclick="scrollToSection('calendar-section')">Exam Calendar</a></li>
+    <li><a onclick="scrollToSection('ai-section')">AI Guide</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+      <span class="sun">☀️</span>
+      <span class="moon">🌙</span>
+    </button>
+    <button class="nav-counselling-btn" onclick="scrollToSection('counselling')">🗺️ Counselling Guide</button>
+    <button class="nav-cta" onclick="scrollToSection('ai-section')">Chat with AI →</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="scrollToSection('streams');toggleMobileMenu()">📚 Streams</a>
+  <a onclick="scrollToSection('steps');toggleMobileMenu()">⚙️ How It Works</a>
+  <a onclick="scrollToSection('counselling');toggleMobileMenu()">🗺️ Counselling Guide</a>
+  <a onclick="scrollToSection('exam-search');toggleMobileMenu()">🔍 Exam Search</a>
+  <a onclick="scrollToSection('scholarship-search-section');toggleMobileMenu()">🏆 Scholarships</a>
+  <a onclick="scrollToSection('calendar-section');toggleMobileMenu()">📅 Exam Calendar</a>
+  <a onclick="scrollToSection('ai-section');toggleMobileMenu()">🤖 AI Counsellor</a>
+</div>
+
+<!-- Slide nav UI (fixed position, outside track) -->
+<div id="slide-dots"></div>
+<div id="slide-label"></div>
+<button class="h-arrow hidden" id="h-arrow-left" title="Previous section">‹</button>
+<button class="h-arrow" id="h-arrow-right" title="Next section">›</button>
+
+<!-- HORIZONTAL TRACK -->
+<div id="h-track">
+
+<!-- ============================================================
+     SLIDE: HERO
+     ============================================================ -->
+<div class="h-slide" data-section="hero">
+<section id="hero">
+  <div class="gspot" style="width:900px;height:900px;background:radial-gradient(circle,rgba(135,167,179,0.11),rgba(202,228,219,0.06) 50%,transparent 70%);top:-350px;left:-250px;"></div>
+  <div class="gspot" style="width:700px;height:700px;background:radial-gradient(circle,rgba(135,167,179,0.10),rgba(135,167,179,0.05) 55%,transparent 70%);bottom:-200px;right:-200px;"></div>
+  <div class="gspot" style="width:500px;height:500px;background:radial-gradient(circle,rgba(202,228,219,0.07),transparent 70%);top:55%;left:50%;transform:translate(-50%,-50%);"></div>
+  <!-- Brochure atmosphere rings -->
+  <div class="atm-ring" style="width:600px;height:600px;top:50%;left:75%;transform:translate(-50%,-50%);"></div>
+  <div class="atm-ring atm-ring-2" style="width:900px;height:900px;top:50%;left:75%;transform:translate(-50%,-50%);border-color:rgba(135,167,179,0.04);"></div>
+  <div class="orb orb-amber" style="width:400px;height:400px;top:5%;right:5%;opacity:0.7;"></div>
+  <div class="orb orb-copper" style="width:300px;height:300px;bottom:10%;left:5%;opacity:0.5;"></div>
+  <div class="float-badge">⚡ JEE Main → IITs / NITs</div>
+  <div class="float-badge">🩺 NEET → AIIMS / MBBS</div>
+  <div class="float-badge">⚖️ CLAT → Top NLUs</div>
+  <div class="float-badge">📊 IPMAT → IIM Indore</div>
+  <div class="section-content" style="text-align:center;">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>India's Sharpest Class 12 Counsellor</div>
+    <h1 class="hero-h1">Your Stream.<br><em>Your Future.</em><br><span class="hl-v">Your Plan.</span></h1>
+    <p class="hero-sub">The Citadel is an agentic AI-powered platform that helps students discover the right career paths beyond traditional exams like JEE and NEET. It provides structured guidance on exams, counselling processes, and next steps through a personalized, story-driven experience. By combining decision intelligence with an AI counselor, it transforms confusion into clear, actionable direction.
+</p>
+    <div class="hero-btns">
+      <button class="btn-main btn-filled" onclick="scrollToSection('streams')">🚀 Explore Streams</button>
+      <button class="btn-main btn-gold" onclick="scrollToSection('counselling')">🗺️ Counselling Guide</button>
+      <button class="btn-main btn-ghost" onclick="scrollToSection('ai-section')">Chat with AI →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" data-target="200">0<span>+</span></div><div class="hstat-l">Entrance Exams</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-n" data-target="4">0<span> streams</span></div><div class="hstat-l">Complete Coverage</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-n" data-target="100">0<span>%</span></div><div class="hstat-l">AI-Powered</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-n" data-target="0">0<span> fluff</span></div><div class="hstat-l">Pure Clarity</div></div>
+    </div>
+    <div class="scroll-cue">Scroll to explore ↓</div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: STREAMS
+     ============================================================ -->
+<div class="h-slide" data-section="streams">
+<section id="streams">
+  <div class="section-content">
+    <p class="s-label reveal">Pick Your Path</p>
+    <h2 class="s-h reveal reveal-d1">Choose Your Stream 🎯</h2>
+    <p class="s-desc reveal reveal-d1">Four streams. Hundreds of exams. One clear roadmap. Pick your stream to see every exam, every counselling process, and the smartest strategy to get where you want.</p>
+    <div class="stream-grid" id="streams-grid"></div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: HOW IT WORKS
+     ============================================================ -->
+<div class="h-slide" data-section="steps">
+<section id="steps">
+  <div class="section-content">
+    <p class="s-label reveal">Simple Process</p>
+    <h2 class="s-h reveal reveal-d1">How The Citadel Works ⚙️</h2>
+    <p class="s-desc reveal reveal-d1">No confusion. No overwhelm. Just a clear system that takes you from stream selection to college seat.</p>
+    <div class="steps-row">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon si-pink">🎯</div>
+        <div class="step-h">Pick Your Stream</div>
+        <p class="step-p">PCM, PCB, Commerce, or Humanities — understand what each stream truly offers beyond the obvious.</p>
+      </div>
+      <div class="step-card reveal reveal-d1">
+        <div class="step-num">02</div>
+        <div class="step-icon si-vio">📝</div>
+        <div class="step-h">Know All Your Exams</div>
+        <p class="step-p">Every entrance exam mapped by stream. National, state, university-level — nothing missed.</p>
+      </div>
+      <div class="step-card reveal reveal-d2">
+        <div class="step-num">03</div>
+        <div class="step-icon si-gold">🗺️</div>
+        <div class="step-h">Follow the Counselling Map</div>
+        <p class="step-p">JoSAA, JAC, MCC, CSAS, CLAT — every system demystified with step-by-step guidance.</p>
+      </div>
+      <div class="step-card reveal reveal-d3">
+        <div class="step-num">04</div>
+        <div class="step-icon si-green">🤖</div>
+        <div class="step-h">Ask the AI Counsellor</div>
+        <p class="step-p">Stuck? Ask the AI. Get India-specific advice on strategy, colleges, and backup plans — instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: PCM
+     ============================================================ -->
+<div class="h-slide" data-section="pcm">
+<section id="pcm">
+  <div class="orb orb-amber" style="width:500px;height:500px;top:-100px;right:-100px;opacity:0.4;"></div>
+  <div class="section-content">
+    <p class="s-label reveal">Science Non-Medical</p>
+    <h2 class="s-h reveal reveal-d1">PCM — Physics, Chemistry, Maths ⚙️</h2>
+    <p class="s-desc reveal reveal-d1">Maximum scope. Hardest path. JEE is the gateway — not the only door.</p>
+    <div class="d-section">
+      <div class="d-title">📝 Key Entrance Exams</div>
+      <div class="cards-grid">
+        <div class="detail-card" onclick="askAI('PCM','JEE Main strategy and preparation');scrollToSection('ai-section')"><span class="card-emoji">⚡</span><div class="card-title">JEE Main</div><div class="card-desc">Gateway to NITs, IIITs, GFTIs. 2 attempts/year. Highest competition.</div></div>
+        <div class="detail-card" onclick="askAI('PCM','JEE Advanced IIT strategy');scrollToSection('ai-section')"><span class="card-emoji">🏆</span><div class="card-title">JEE Advanced</div><div class="card-desc">IITs only. Top 2.5L JEE Main scorers qualify. Most prestigious.</div></div>
+        <div class="detail-card" onclick="askAI('PCM','BITSAT BITS Pilani strategy');scrollToSection('ai-section')"><span class="card-emoji">🎯</span><div class="card-title">BITSAT</div><div class="card-desc">BITS Pilani, Goa, Hyderabad. Online exam. Predictable results.</div></div>
+        <div class="detail-card" onclick="askAI('PCM','IISER IAT research career');scrollToSection('ai-section')"><span class="card-emoji">🔬</span><div class="card-title">IISER IAT</div><div class="card-desc">Research path. BSc-MS dual degree. Monthly stipend.</div></div>
+        <div class="detail-card" onclick="askAI('PCM','VITEEE VIT engineering');scrollToSection('ai-section')"><span class="card-emoji">🏫</span><div class="card-title">VITEEE / SRMJEEE</div><div class="card-desc">VIT, SRM — top private colleges. Good placements.</div></div>
+        <div class="detail-card" onclick="askAI('PCM','NDA defense career after PCM');scrollToSection('ai-section')"><span class="card-emoji">🪖</span><div class="card-title">NDA</div><div class="card-desc">National Defence Academy. After 12th PCM. UPSC exam.</div></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <div class="d-title">🏛️ Counselling Systems</div>
+      <div class="cards-grid">
+        <div class="detail-card"><span class="card-emoji">🌍</span><div class="card-title">JoSAA</div><div class="card-desc">IITs, NITs, IIITs, GFTIs. 6+ rounds.</div></div>
+        <div class="detail-card"><span class="card-emoji">🏙️</span><div class="card-title">JAC Delhi</div><div class="card-desc">DTU, NSUT, IIIT Delhi. 85% seats for Delhi students.</div></div>
+        <div class="detail-card"><span class="card-emoji">🏢</span><div class="card-title">IPU Counselling</div><div class="card-desc">USICT, MAIT, MSIT. More seats than JAC.</div></div>
+        <div class="detail-card"><span class="card-emoji">🔢</span><div class="card-title">UPTAC (AKTU)</div><div class="card-desc">All AKTU colleges in UP. 5 rounds + special rounds.</div></div>
+      </div>
+    </div>
+    <div class="strat-box">
+      <div class="strat-label">⚡ Gold Strategy</div>
+      <div class="strat-text">Apply to ALL simultaneously — JoSAA + JAC Delhi + IPU + Private. Hold a private seat while trying for govt upgrades. Same rank, different college: depends entirely on choice filling order.</div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: PCB
+     ============================================================ -->
+<div class="h-slide" data-section="pcb">
+<section id="pcb">
+  <div class="orb orb-copper" style="width:500px;height:500px;bottom:-100px;left:-100px;opacity:0.35;"></div>
+  <div class="section-content">
+    <p class="s-label reveal">Science Medical</p>
+    <h2 class="s-h reveal reveal-d1">PCB — Physics, Chemistry, Biology 🧬</h2>
+    <p class="s-desc reveal reveal-d1">Focused path. NEET is king — but never your only bet.</p>
+    <div class="d-section">
+      <div class="d-title">📝 Key Entrance Exams</div>
+      <div class="cards-grid">
+        <div class="detail-card" onclick="askAI('PCB','NEET UG strategy MBBS AIIMS');scrollToSection('ai-section')"><span class="card-emoji">🩺</span><div class="card-title">NEET UG</div><div class="card-desc">MBBS, BDS, BAMS. 720 marks. One attempt/year.</div></div>
+        <div class="detail-card" onclick="askAI('PCB','IISER life sciences research BSc MS');scrollToSection('ai-section')"><span class="card-emoji">🔬</span><div class="card-title">IISER IAT</div><div class="card-desc">Life sciences research. BS-MS. Stipend.</div></div>
+        <div class="detail-card" onclick="askAI('PCB','CUET DU psychology biology');scrollToSection('ai-section')"><span class="card-emoji">📋</span><div class="card-title">CUET UG</div><div class="card-desc">DU, BHU, JNU. Psychology, Bio, Biotech.</div></div>
+        <div class="detail-card" onclick="askAI('PCB','ICAR agriculture forestry');scrollToSection('ai-section')"><span class="card-emoji">🌾</span><div class="card-title">ICAR AIEEA</div><div class="card-desc">Agriculture, Forestry, Food Tech.</div></div>
+        <div class="detail-card" onclick="askAI('PCB','AIIMS paramedical radiology');scrollToSection('ai-section')"><span class="card-emoji">🏥</span><div class="card-title">AIIMS Paramedical</div><div class="card-desc">Radiology, Lab Technology, Optometry. AIIMS institute.</div></div>
+        <div class="detail-card" onclick="askAI('PCB','BSc nursing AIIMS nursing entrance');scrollToSection('ai-section')"><span class="card-emoji">🩺</span><div class="card-title">BSc Nursing</div><div class="card-desc">AIIMS Nursing, State Nursing Entrances. Hospital & care careers.</div></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <div class="d-title">🏛️ Counselling Systems</div>
+      <div class="cards-grid">
+        <div class="detail-card"><span class="card-emoji">🏛️</span><div class="card-title">MCC (AIQ)</div><div class="card-desc">15% all-India quota + AIIMS + Deemed.</div></div>
+        <div class="detail-card"><span class="card-emoji">🗺️</span><div class="card-title">State Counselling</div><div class="card-desc">85% state quota. Run separately from AIQ.</div></div>
+        <div class="detail-card"><span class="card-emoji">🔬</span><div class="card-title">IISER / NISER</div><div class="card-desc">Separate merit-based research institute admissions.</div></div>
+        <div class="detail-card"><span class="card-emoji">🎓</span><div class="card-title">CUET University Portals</div><div class="card-desc">DU, BHU, JNU each have own portals. Apply separately.</div></div>
+      </div>
+    </div>
+    <div class="strat-box">
+      <div class="strat-label">⚡ Gold Strategy</div>
+      <div class="strat-text">Primary: NEET. Backup: CUET UG + IISER IAT. Register CUET before NEET results. MCC AIQ (15%) + State counselling (85%) run separately — apply to BOTH.</div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: COMMERCE
+     ============================================================ -->
+<div class="h-slide" data-section="commerce">
+<section id="commerce">
+  <div class="orb orb-gold" style="width:400px;height:400px;top:-80px;right:-80px;opacity:0.4;"></div>
+  <div class="section-content">
+    <p class="s-label reveal">Business & Finance</p>
+    <h2 class="s-h reveal reveal-d1">Commerce — Business, Law & Finance 📊</h2>
+    <p class="s-desc reveal reveal-d1">Most underrated stream. Highest ROI. Multi-application is the strategy.</p>
+    <div class="d-section">
+      <div class="d-title">📝 Key Entrance Exams</div>
+      <div class="cards-grid">
+        <div class="detail-card" onclick="askAI('Commerce','IPMAT IIM Indore 5-year MBA strategy');scrollToSection('ai-section')"><span class="card-emoji">🏛️</span><div class="card-title">IPMAT</div><div class="card-desc">IIM Indore/Rohtak. 5-year integrated MBA.</div></div>
+        <div class="detail-card" onclick="askAI('Commerce','CA Foundation chartered accountancy');scrollToSection('ai-section')"><span class="card-emoji">💰</span><div class="card-title">CA Foundation</div><div class="card-desc">Chartered Accountancy. Start anytime after 12th.</div></div>
+        <div class="detail-card" onclick="askAI('Commerce','CUET DU BCom SRCC economics');scrollToSection('ai-section')"><span class="card-emoji">📋</span><div class="card-title">CUET UG</div><div class="card-desc">DU (SRCC, Hindu), BHU, JNU.</div></div>
+        <div class="detail-card" onclick="askAI('Commerce','CLAT NLU law career commerce');scrollToSection('ai-section')"><span class="card-emoji">⚖️</span><div class="card-title">CLAT</div><div class="card-desc">24 NLUs. Integrated LLB.</div></div>
+        <div class="detail-card" onclick="askAI('Commerce','NPAT NMIMS BBA BCom finance');scrollToSection('ai-section')"><span class="card-emoji">🏫</span><div class="card-title">NPAT (NMIMS)</div><div class="card-desc">NMIMS Mumbai. BBA, BCom, Finance programs.</div></div>
+        <div class="detail-card" onclick="askAI('Commerce','SET Symbiosis BBA BCom Law');scrollToSection('ai-section')"><span class="card-emoji">🎓</span><div class="card-title">SET (Symbiosis)</div><div class="card-desc">Symbiosis Pune. BBA, BCom, Law programs.</div></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <div class="d-title">🏛️ Counselling Systems</div>
+      <div class="cards-grid">
+        <div class="detail-card"><span class="card-emoji">🎓</span><div class="card-title">DU CSAS Portal</div><div class="card-desc">BCom, Economics, Psychology.</div></div>
+        <div class="detail-card"><span class="card-emoji">⚖️</span><div class="card-title">CLAT Counselling</div><div class="card-desc">Centralized for NLUs.</div></div>
+        <div class="detail-card"><span class="card-emoji">🏛️</span><div class="card-title">IPMAT Counselling</div><div class="card-desc">IIM Indore/Rohtak separate portals. Interview round.</div></div>
+        <div class="detail-card"><span class="card-emoji">🏢</span><div class="card-title">IPU (BBA/BCom)</div><div class="card-desc">More seats. Backup to DU. CUET or IPU CET accepted.</div></div>
+      </div>
+    </div>
+    <div class="strat-box">
+      <div class="strat-label">⚡ Gold Strategy</div>
+      <div class="strat-text">Unlike PCM, there's no single portal. Apply simultaneously: CUET + CLAT + IPU + private universities. Track all portals — never miss a deadline.</div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: HUMANITIES
+     ============================================================ -->
+<div class="h-slide" data-section="humanities">
+<section id="humanities">
+  <div class="orb orb-copper" style="width:450px;height:450px;bottom:-80px;right:-80px;opacity:0.3;"></div>
+  <div class="section-content">
+    <p class="s-label reveal">Arts & Social Sciences</p>
+    <h2 class="s-h reveal reveal-d1">Humanities — Arts, Law & Design 📚</h2>
+    <p class="s-desc reveal reveal-d1">Most flexible, most misunderstood. Strategy > exams here.</p>
+    <div class="d-section">
+      <div class="d-title">📝 Key Entrance Exams</div>
+      <div class="cards-grid">
+        <div class="detail-card" onclick="askAI('Humanities','CLAT NLU top law college strategy');scrollToSection('ai-section')"><span class="card-emoji">⚖️</span><div class="card-title">CLAT</div><div class="card-desc">24 NLUs. ₹20L+ at top firms.</div></div>
+        <div class="detail-card" onclick="askAI('Humanities','CUET DU humanities arts political science');scrollToSection('ai-section')"><span class="card-emoji">🎓</span><div class="card-title">CUET UG</div><div class="card-desc">200+ universities. All humanities subjects.</div></div>
+        <div class="detail-card" onclick="askAI('Humanities','IIMC journalism mass communication');scrollToSection('ai-section')"><span class="card-emoji">📡</span><div class="card-title">IIMC</div><div class="card-desc">Premier journalism institute. Top journalism career.</div></div>
+        <div class="detail-card" onclick="askAI('Humanities','NID DAT design portfolio preparation');scrollToSection('ai-section')"><span class="card-emoji">🎨</span><div class="card-title">NID DAT</div><div class="card-desc">National Institute of Design. Portfolio + test.</div></div>
+        <div class="detail-card" onclick="askAI('Humanities','NIFT entrance test preparation fashion design');scrollToSection('ai-section')"><span class="card-emoji">👗</span><div class="card-title">NIFT Entrance Exam</div><div class="card-desc">Fashion & design. Centralized counselling.</div></div>
+        <div class="detail-card" onclick="askAI('Humanities','UPSC civil services humanities path');scrollToSection('ai-section')"><span class="card-emoji">🏛️</span><div class="card-title">UPSC CSE</div><div class="card-desc">Civil Services. BA + then UPSC after graduation.</div></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <div class="d-title">🏛️ Counselling Systems</div>
+      <div class="cards-grid">
+        <div class="detail-card"><span class="card-emoji">⚖️</span><div class="card-title">CLAT Counselling</div><div class="card-desc">Centralized for all NLUs.</div></div>
+        <div class="detail-card"><span class="card-emoji">🎓</span><div class="card-title">DU CSAS</div><div class="card-desc">History, Pol Sci, Psychology.</div></div>
+        <div class="detail-card"><span class="card-emoji">🎨</span><div class="card-title">NID/NIFT Counselling</div><div class="card-desc">Portfolio + test. Centralized.</div></div>
+        <div class="detail-card"><span class="card-emoji">🏢</span><div class="card-title">IPU Counselling (BJMC)</div><div class="card-desc">Delhi media & journalism colleges.</div></div>
+      </div>
+    </div>
+    <div class="strat-box">
+      <div class="strat-label">⚡ Gold Strategy</div>
+      <div class="strat-text">Multi-application strategy: CUET (DU + BHU + others) + CLAT + IPU + private. For Ashoka/Krea/FLAME: extracurriculars + writing portfolio + interviews matter MORE than marks.</div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: COUNSELLING
+     ============================================================ -->
+<div class="h-slide" data-section="counselling">
+<section id="counselling">
+  <div class="section-content">
+    <p class="s-label reveal">Step-by-Step</p>
+    <h2 class="s-h reveal reveal-d1">Complete Counselling Guide 🗺️</h2>
+    <p class="s-desc reveal reveal-d1">Every counselling system in India — mapped, explained, and demystified. Pick your exam to see the exact process.</p>
+
+    <div class="counselling-intro reveal">
+      <p style="font-size:0.95rem;color:var(--text);line-height:1.85;margin-bottom:0.5rem;"><strong>Pro tip:</strong> Most students miss seats by not applying to multiple counselling systems simultaneously. Don't wait for one result before applying to others.</p>
+    </div>
+
+    <div class="counselling-tabs">
+      <button class="c-tab active" onclick="setTab('engineering')">⚙️ Engineering</button>
+      <button class="c-tab" onclick="setTab('medical')">🩺 Medical</button>
+      <button class="c-tab" onclick="setTab('law')">⚖️ Law</button>
+      <button class="c-tab" onclick="setTab('design')">🎨 Design</button>
+      <button class="c-tab" onclick="setTab('commerce')">📊 Commerce/BBA</button>
+      <button class="c-tab" onclick="setTab('state')">🗺️ State Level</button>
+    </div>
+
+    <!-- ENGINEERING PANEL -->
+    <div class="counselling-panel active" id="panel-engineering">
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(135,167,179,0.2),rgba(202,228,219,0.15))">⚡</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">JoSAA — Joint Seat Allocation Authority</div>
+            <div class="c-card-subtitle">IITs · NITs · IIITs · GFTIs — 6+ Rounds</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">ENGINEERING</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: JEE Main + JEE Advanced (for IITs)</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">JoSAA runs 6 rounds of seat allocation. Register on josaa.nic.in immediately after results. Fill 20+ choice carefully — order matters MORE than the number of choices.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">IIT Bombay</div><div class="c-college-pill">IIT Delhi</div>
+            <div class="c-college-pill">NIT Trichy</div><div class="c-college-pill">NIT Warangal</div>
+            <div class="c-college-pill">IIIT Hyderabad</div><div class="c-college-pill">23 IITs + 31 NITs</div>
+          </div>
+          <div class="c-timeline">
+            <div class="c-tl-item"><div class="c-tl-dot tl-pink">R1</div><div class="c-tl-content"><div class="c-tl-month">Day 1</div><div class="c-tl-stage">Register & Fill Choices</div><div class="c-tl-desc">josaa.nic.in — Fill 20-80 choices in order of preference.</div></div></div>
+            <div class="c-tl-item"><div class="c-tl-dot tl-vio">R2</div><div class="c-tl-content"><div class="c-tl-month">Round 1-2</div><div class="c-tl-stage">Accept or Float/Slide</div><div class="c-tl-desc">Accept seat to freeze OR Float (upgrade possible) OR Slide (same institute, better branch).</div></div></div>
+            <div class="c-tl-item"><div class="c-tl-dot tl-gold">R3</div><div class="c-tl-content"><div class="c-tl-month">Rounds 3-6</div><div class="c-tl-stage">Upgrades & Final Seat</div><div class="c-tl-desc">Keep floating until happy. After Round 6, report to college for document verification.</div></div></div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('PCM','JoSAA choice filling strategy and round process');event.stopPropagation()">Ask AI about JoSAA →</button>
+        </div>
+      </div>
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(202,228,219,0.2),rgba(135,167,179,0.15))">🏙️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">JAC Delhi — Joint Admission Counselling</div>
+            <div class="c-card-subtitle">DTU · NSUT · IIIT Delhi · IGDTUW · DSEU</div>
+            <div class="c-card-badges"><span class="c-badge badge-state">DELHI</span><span class="c-badge badge-national">ENGINEERING</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: JEE Main</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">85% seats reserved for Delhi domicile students. Highly competitive for CS branches. Run simultaneously with JoSAA — don't wait for JoSAA results.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">DTU (Delhi Tech)</div><div class="c-college-pill">NSUT</div>
+            <div class="c-college-pill">IIIT Delhi</div><div class="c-college-pill">IGDTUW (Girls)</div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('PCM','JAC Delhi DTU NSUT counselling strategy');event.stopPropagation()">Ask AI about JAC Delhi →</button>
+        </div>
+      </div>
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(118,97,97,0.2),rgba(135,167,179,0.15))">🏢</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">IPU Counselling — Indraprastha University</div>
+            <div class="c-card-subtitle">USICT · MAIT · MSIT · BPIT — 40+ Colleges</div>
+            <div class="c-card-badges"><span class="c-badge badge-state">DELHI</span><span class="c-badge badge-national">ENGINEERING</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: JEE Main OR IPU CET</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">More seats than JAC. Accepts both JEE Main and IPU CET scores. Good for mid-range JEE scorers. USICT is the crown jewel of IPU engineering.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">USICT</div><div class="c-college-pill">MAIT</div>
+            <div class="c-college-pill">MSIT</div><div class="c-college-pill">BPIT</div>
+          </div>
+          <button class="btn-main btn-ghost" style="margin-top:1rem" onclick="askAI('PCM','IPU counselling USICT MAIT strategy');event.stopPropagation()">Ask AI about IPU →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICAL PANEL -->
+    <div class="counselling-panel" id="panel-medical">
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(202,228,219,0.2),rgba(135,167,179,0.15))">🏛️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">MCC — Medical Counselling Committee (AIQ)</div>
+            <div class="c-card-subtitle">15% All India Quota · AIIMS · Deemed · Central Universities</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">MEDICAL</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: NEET UG</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">MCC controls 15% AIQ seats in all govt medical colleges + all AIIMS + Deemed universities. Separate registration from state counselling — do BOTH.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">AIIMS Delhi</div><div class="c-college-pill">AIIMS Jodhpur</div>
+            <div class="c-college-pill">Maulana Azad</div><div class="c-college-pill">All 15% AIQ seats</div>
+          </div>
+          <div class="c-timeline">
+            <div class="c-tl-item"><div class="c-tl-dot tl-pink">1</div><div class="c-tl-content"><div class="c-tl-month">Round 1</div><div class="c-tl-stage">Register & Fill Choices on mcc.nic.in</div><div class="c-tl-desc">Fill all AIIMS + Deemed + AIQ govt seats in preference order.</div></div></div>
+            <div class="c-tl-item"><div class="c-tl-dot tl-vio">2</div><div class="c-tl-content"><div class="c-tl-month">Round 2</div><div class="c-tl-stage">Upgrade or Freeze</div><div class="c-tl-desc">Option to upgrade to better college or freeze current seat.</div></div></div>
+            <div class="c-tl-item"><div class="c-tl-dot tl-gold">S</div><div class="c-tl-content"><div class="c-tl-month">Stray Vacancy</div><div class="c-tl-stage">Stray Vacancy Round</div><div class="c-tl-desc">Final round for unfilled seats. Move fast — very competitive.</div></div></div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('PCB','MCC AIQ NEET counselling strategy AIIMS');event.stopPropagation()">Ask AI about MCC →</button>
+        </div>
+      </div>
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:rgba(135,167,179,0.15)">🗺️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">State Medical Counselling — 85% Quota</div>
+            <div class="c-card-subtitle">Run by Each State · Separate from MCC AIQ</div>
+            <div class="c-card-badges"><span class="c-badge badge-state">STATE LEVEL</span><span class="c-badge badge-national">MEDICAL</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: NEET UG</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">85% seats in each state's medical colleges go to state domicile students. Each state runs its own counselling — register separately from MCC. Don't miss state deadlines.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">Delhi (DGHS)</div><div class="c-college-pill">Maharashtra (CET Cell)</div>
+            <div class="c-college-pill">UP (DGME)</div><div class="c-college-pill">Tamil Nadu (Selection Comm.)</div>
+          </div>
+          <button class="btn-main btn-ghost" style="margin-top:1rem" onclick="askAI('PCB','state medical counselling 85% quota NEET');event.stopPropagation()">Ask AI about State Counselling →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAW PANEL -->
+    <div class="counselling-panel" id="panel-law">
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(135,167,179,0.2),rgba(202,228,219,0.15))">⚖️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">CLAT Counselling — Consortium of NLUs</div>
+            <div class="c-card-subtitle">24 National Law Universities — Centralized Admission</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">LAW</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: CLAT</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">Single centralized portal for all 24 NLUs. Fill preference list carefully — NLSIU Bangalore and NALSAR Hyderabad need top 200 ranks. Home state NLU gets 25% reservation.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">NLSIU Bangalore</div><div class="c-college-pill">NALSAR Hyderabad</div>
+            <div class="c-college-pill">NLU Delhi (AILET)</div><div class="c-college-pill">WBNUJS Kolkata</div>
+            <div class="c-college-pill">NLU Jodhpur</div><div class="c-college-pill">24 NLUs total</div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('Humanities','CLAT NLU counselling choice filling strategy');event.stopPropagation()">Ask AI about CLAT Counselling →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN PANEL -->
+    <div class="counselling-panel" id="panel-design">
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(202,228,219,0.2),rgba(118,97,97,0.15))">🎨</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">NID — National Institute of Design</div>
+            <div class="c-card-subtitle">Ahmedabad · Bangalore · Delhi · 9 campuses</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">DESIGN</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: NID DAT (Prelims + Mains)</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">Two-stage: DAT Prelims (written test) → DAT Mains (studio test + portfolio). Portfolio is critical. Apply to all 9 NID campuses in one form.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">NID Ahmedabad</div><div class="c-college-pill">NID Bangalore</div>
+            <div class="c-college-pill">NID Delhi</div><div class="c-college-pill">9 campuses total</div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('Humanities','NID DAT design portfolio preparation strategy');event.stopPropagation()">Ask AI about NID →</button>
+        </div>
+      </div>
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(135,167,179,0.2),rgba(118,97,97,0.15))">✂️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">NIFT — National Institute of Fashion Technology</div>
+            <div class="c-card-subtitle">17 Campuses Across India — Centralized Counselling</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">FASHION & DESIGN</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: NIFT Entrance Test</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">GAT (General Ability Test) + CAT (Creative Ability Test) + Situation Test. Portfolio critical for BDes/BFTech.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">NIFT Delhi</div><div class="c-college-pill">NIFT Mumbai</div>
+            <div class="c-college-pill">NIFT Bangalore</div><div class="c-college-pill">17 campuses total</div>
+          </div>
+          <button class="btn-main btn-ghost" style="margin-top:1rem" onclick="askAI('Humanities','NIFT entrance test preparation fashion design');event.stopPropagation()">Ask AI about NIFT →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCE PANEL -->
+    <div class="counselling-panel" id="panel-commerce">
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(202,228,219,0.2),rgba(118,97,97,0.15))">📊</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">CUET UG — Central Universities Admission</div>
+            <div class="c-card-subtitle">DU · BHU · JNU · Jamia · 250+ universities</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">MULTI-STREAM</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: CUET UG (NTA)</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">⚠️ No single counselling portal! After CUET score, each university has its OWN admission portal. Register on all university portals separately.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">DU → csas.du.ac.in</div><div class="c-college-pill">BHU → bhuonline.in</div>
+            <div class="c-college-pill">SRCC (DU)</div><div class="c-college-pill">250+ universities</div>
+          </div>
+          <button class="btn-main btn-filled" style="margin-top:1rem" onclick="askAI('Commerce','CUET DU CSAS BHU admission strategy');event.stopPropagation()">Ask AI about CUET →</button>
+        </div>
+      </div>
+      <div class="c-card" onclick="toggleCard(this)">
+        <div class="c-card-header">
+          <div class="c-card-icon" style="background:linear-gradient(135deg,rgba(135,167,179,0.2),rgba(202,228,219,0.15))">🏛️</div>
+          <div class="c-card-meta">
+            <div class="c-card-name">IPMAT — IIM Indore & Rohtak</div>
+            <div class="c-card-subtitle">5-Year Integrated MBA Programme</div>
+            <div class="c-card-badges"><span class="c-badge badge-national">NATIONAL</span><span class="c-badge badge-national">MANAGEMENT</span></div>
+          </div>
+          <div class="c-card-arrow">›</div>
+        </div>
+        <div class="c-card-body">
+          <div class="c-exam-tag">Qualifying Exam: IPMAT (IIM Indore) / JIPMAT (IIM Rohtak)</div>
+          <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1.2rem;line-height:1.8">Two separate tests for two separate IIMs. Both are highly competitive with 5-year integrated MBA as the outcome.</p>
+          <div class="c-colleges-grid">
+            <div class="c-college-pill">IIM Indore</div><div class="c-college-pill">IIM Rohtak</div>
+            <div class="c-college-pill">Direct MBA pathway</div><div class="c-college-pill">₹25L+ placements</div>
+          </div>
+          <button class="btn-main btn-ghost" style="margin-top:1rem" onclick="askAI('Commerce','IPMAT JIPMAT preparation strategy IIM Indore Rohtak');event.stopPropagation()">Ask AI about IPMAT →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE PANEL -->
+    <div class="counselling-panel" id="panel-state">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;">
+        <div class="c-card" onclick="toggleCard(this)">
+          <div class="c-card-header">
+            <div class="c-card-icon" style="background:rgba(118,97,97,0.15)">🔴</div>
+            <div class="c-card-meta"><div class="c-card-name">Maharashtra — MHT CET</div><div class="c-card-subtitle">CAP Rounds · Engineering + Pharmacy</div><div class="c-card-badges"><span class="c-badge badge-state">MAHARASHTRA</span></div></div>
+            <div class="c-card-arrow">›</div>
+          </div>
+          <div class="c-card-body">
+            <div class="c-colleges-grid"><div class="c-college-pill">COEP Pune</div><div class="c-college-pill">VJTI Mumbai</div><div class="c-college-pill">ICT Mumbai</div></div>
+            <button class="btn-main btn-ghost" style="margin-top:1rem;font-size:0.82rem" onclick="askAI('PCM','MHT CET Maharashtra CAP counselling');event.stopPropagation()">Ask AI →</button>
+          </div>
+        </div>
+        <div class="c-card" onclick="toggleCard(this)">
+          <div class="c-card-header">
+            <div class="c-card-icon" style="background:rgba(202,228,219,0.15)">🟡</div>
+            <div class="c-card-meta"><div class="c-card-name">Karnataka — KCET / COMEDK</div><div class="c-card-subtitle">KEA · All Karnataka Colleges</div><div class="c-card-badges"><span class="c-badge badge-state">KARNATAKA</span></div></div>
+            <div class="c-card-arrow">›</div>
+          </div>
+          <div class="c-card-body">
+            <div class="c-colleges-grid"><div class="c-college-pill">RV College</div><div class="c-college-pill">BMS College</div><div class="c-college-pill">PES University</div></div>
+            <button class="btn-main btn-ghost" style="margin-top:1rem;font-size:0.82rem" onclick="askAI('PCM','KCET COMEDK Karnataka engineering counselling');event.stopPropagation()">Ask AI →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SATURN RING DIVIDER -->
+<div class="saturn-divider flip" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ringGradAI" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="rgba(135,167,179,0)"/>
+        <stop offset="25%"  stop-color="rgba(96,64,160,0.30)"/>
+        <stop offset="50%"  stop-color="rgba(140,90,220,0.50)">
+          <animate attributeName="stop-color" values="rgba(140,90,220,0.50);rgba(202,228,219,0.50);rgba(140,90,220,0.50)" dur="7s" repeatCount="indefinite"/>
+        </stop>
+        <stop offset="75%"  stop-color="rgba(96,64,160,0.30)"/>
+        <stop offset="100%" stop-color="rgba(135,167,179,0)"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="720" cy="40" rx="700" ry="10" fill="none" stroke="url(#ringGradAI)" stroke-width="1.2" opacity="0.75"/>
+  </svg>
+</div>
+
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: EXAM SEARCH
+     ============================================================ -->
+<div class="h-slide" data-section="exam-search">
+<section id="exam-search">
+  <div class="section-content">
+    <p class="s-label reveal">Find Your Exam</p>
+    <h2 class="s-h reveal reveal-d1">🔍 Search All Exams</h2>
+    <p class="s-desc reveal reveal-d1">Every entrance exam across all streams — national, state, and university level. Search, filter, and find your path.</p>
+    <div class="exam-section">
+      <div class="search-bar">
+        <input type="text" class="search-input" id="examSearch" placeholder="Search by exam name (e.g. JEE, NEET, CLAT...)" onkeyup="filterExams()">
+        <select class="filter-select" id="examType" onchange="filterExams()">
+          <option value="">All Categories</option>
+          <option value="national">National Level</option>
+          <option value="state">State Level</option>
+          <option value="university">University Specific</option>
+        </select>
+      </div>
+      <div class="exam-grid" id="examGrid"></div>
+    </div>
+  </div>
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: AI SECTION
+     ============================================================ -->
+<div class="h-slide" data-section="ai-section">
+<section id="ai-section">
+  <div class="orb orb-amber" style="width:350px;height:350px;top:10%;right:-60px;opacity:0.35;filter:blur(80px);mix-blend-mode:screen;"></div>
+  <div class="gspot" style="width:500px;height:500px;background:radial-gradient(circle,rgba(96,64,160,0.09),transparent 70%);top:-100px;right:-100px;pointer-events:none;"></div>
+  <div class="ai-wrap">
+    <div class="ai-header">
+      <div class="ai-badge"><div class="ai-badge-pulse"></div>Groq AI · llama-3.3-70b · Lightning Fast</div>
+      <h2 class="ai-title">Chat with Your <em>AI Counsellor</em></h2>
+      <p class="ai-sub">Ask anything — exams, colleges, counselling strategy, career paths. No fluff. Just clarity.</p>
+    </div>
+    <div class="ai-chat-box">
+      <div class="ai-chat-topbar">
+        <div class="topbar-dots"><div class="topbar-dot"></div><div class="topbar-dot"></div><div class="topbar-dot"></div></div>
+        <div class="topbar-label">Citadel AI · Ready</div>
+      </div>
+      <div class="quick-prompts" id="quick-prompts">
+        <button class="qp-btn" onclick="quickSend(this)">What stream should I pick?</button>
+        <button class="qp-btn" onclick="quickSend(this)">How does JoSAA work?</button>
+        <button class="qp-btn" onclick="quickSend(this)">NEET backup plan?</button>
+        <button class="qp-btn" onclick="quickSend(this)">Commerce colleges in Delhi?</button>
+        <button class="qp-btn" onclick="quickSend(this)">JAC vs IPU vs JoSAA?</button>
+        <button class="qp-btn" onclick="quickSend(this)">PCM but I like Economics?</button>
+      </div>
+      <div class="chat-window" id="chat-box">
+        <div class="chat-placeholder" id="chat-placeholder">
+          <div class="chat-ph-icon">🎯</div>
+          <div class="chat-ph-text">AI Counsellor is ready</div>
+          <div class="chat-ph-sub">Ask me anything about your college journey!</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="user-input"
+          placeholder="Ask about exams, colleges, counselling, careers…"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"/>
+        <button class="chat-send" id="send-btn" onclick="sendMsg()">Send ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SATURN RING DIVIDER -->
+<div class="saturn-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ringGradCTA" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="rgba(135,167,179,0)"/>
+        <stop offset="15%"  stop-color="rgba(200,90,32,0.20)"/>
+        <stop offset="50%"  stop-color="rgba(135,167,179,0.55)">
+          <animate attributeName="stop-color" values="rgba(135,167,179,0.55);rgba(240,192,96,0.65);rgba(135,167,179,0.55)" dur="4s" repeatCount="indefinite"/>
+        </stop>
+        <stop offset="85%"  stop-color="rgba(200,90,32,0.20)"/>
+        <stop offset="100%" stop-color="rgba(135,167,179,0)"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="720" cy="38" rx="720" ry="14" fill="none" stroke="url(#ringGradCTA)" stroke-width="2" opacity="0.85">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1.02 1.25;1 1" dur="4s" repeatCount="indefinite" additive="sum"/>
+    </ellipse>
+    <ellipse cx="720" cy="38" rx="500" ry="7" fill="none" stroke="rgba(240,192,96,0.20)" stroke-width="1"/>
+    <ellipse cx="720" cy="38" rx="260" ry="4" fill="none" stroke="rgba(135,167,179,0.12)" stroke-width="1"/>
+  </svg>
+</div>
+
+</section>
+</div><!-- end h-slide -->
+
+<!-- ============================================================
+     SLIDE: CTA + CALENDAR + SCHOLARSHIPS + FOOTER
+     ============================================================ -->
+<div class="h-slide" data-section="cta">
+
+<!-- NOTIFICATION CENTER -->
+<div id="notification-center" class="notification-center"></div>
+
+<!-- CALENDAR SECTION -->
+<section id="calendar-section" style="padding:3rem 2rem;max-width:1200px;margin:0 auto;">
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <h2 class="calendar-title">📅 Exam Calendar</h2>
+            <div class="calendar-nav">
+                <button class="cal-btn" onclick="previousMonth()">← Prev</button>
+                <span style="padding: 0.5rem 1rem; align-self: center; color: var(--text-2);" id="monthYear"></span>
+                <button class="cal-btn" onclick="nextMonth()">Next →</button>
+            </div>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <div class="cal-legend">
+            <div class="legend-item"><div class="legend-dot eligible"></div><span>Eligible</span></div>
+            <div class="legend-item"><div class="legend-dot applied"></div><span>Applied</span></div>
+            <div class="legend-item"><div class="legend-dot appeared"></div><span>Appeared</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- SCHOLARSHIPS SECTION -->
+<section id="scholarship-search-section" style="padding:3rem 2rem;max-width:1200px;margin:0 auto;">
+    <div class="scholarship-section">
+        <h2 class="scholarship-title">🏆 Search Scholarships</h2>
+        <div class="scholarship-search">
+            <input type="text" class="search-input" id="scholarshipSearch" placeholder="Search scholarships..." onkeyup="filterScholarships()">
+            <select class="filter-select" id="stateFilter" onchange="filterScholarships()">
+                <option value="">All India</option>
+                <option value="delhi">Delhi</option>
+                <option value="maharashtra">Maharashtra</option>
+                <option value="karnataka">Karnataka</option>
+                <option value="tamilnadu">Tamil Nadu</option>
+                <option value="westbengal">West Bengal</option>
+                <option value="rajasthan">Rajasthan</option>
+                <option value="uttar pradesh">Uttar Pradesh</option>
+                <option value="punjab">Punjab</option>
+                <option value="haryana">Haryana</option>
+                <option value="gujarat">Gujarat</option>
+            </select>
+        </div>
+        <div class="scholarship-grid" id="scholarshipGrid"></div>
+    </div>
+</section>
+
+<section id="cta">
+  <div class="section-content" style="text-align:center;">
+    <div class="cta-box reveal">
+      <h2 class="cta-h">Your Path. Your Rules. 💡</h2>
+      <p class="cta-p">No theme restrictions. No one-size-fits-all roadmap. Whether it's Fintech, EdTech, GovTech, or something entirely your own — bring your idea, pick your stream, and build something real. Judged on innovation, feasibility, and potential to scale.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-main btn-filled" onclick="scrollToSection('streams')">🚀 Explore Streams</button>
+        <button class="btn-main btn-gold" onclick="scrollToSection('counselling')">🗺️ Counselling Guide</button>
+        <button class="btn-main btn-ghost" onclick="scrollToSection('ai-section')">Chat with AI →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a onclick="scrollToSection('streams')">Streams</a>
+    <a onclick="scrollToSection('counselling')">Counselling Guide</a>
+    <a onclick="scrollToSection('exam-search')">Exam Search</a>
+    <a onclick="scrollToSection('pcm')">PCM</a>
+    <a onclick="scrollToSection('pcb')">PCB</a>
+    <a onclick="scrollToSection('ai-section')">AI Counsellor</a>
+    <a onclick="showToast('Signed out successfully','👋');setTimeout(()=>location.reload(),1000)" style="color:var(--copper)">Sign Out</a>
+  </div>
+  <p>The Citadel — Your Complete Class 12 to College Navigator</p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;opacity:0.4;">200+ exams · Every counselling portal · Zero fluff · Pure clarity &nbsp;·&nbsp; <strong>AI-powered by Groq</strong></p>
+</footer>
+</div><!-- end h-slide -->
+
+</div><!-- end h-track -->
+
+<!-- MODAL -->
+<div class="modal-wrap" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
