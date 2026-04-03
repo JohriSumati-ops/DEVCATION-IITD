@@ -1,0 +1,108 @@
+<!-- LOGIN & SIGNUP MODALS -->
+<div id="login-page">
+  <div class="login-bg-blobs">
+    <div class="login-blob lb1"></div>
+    <div class="login-blob lb2"></div>
+    <div class="login-blob lb3"></div>
+  </div>
+  <svg class="login-saturn-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(135,167,179,0.15)" stroke-width="2"/>
+    <ellipse cx="100" cy="100" rx="110" ry="40" fill="none" stroke="rgba(202,228,219,0.12)" stroke-width="2"/>
+  </svg>
+
+  <!-- LOGIN CARD -->
+  <div class="login-card" id="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏰</div>
+      <span class="login-brand-name">The Citadel</span>
+    </div>
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-sub">Your dream college roadmap awaits. Sign in to continue your journey.</p>
+
+    <div class="login-field">
+      <label class="login-label" for="login-email">Email Address</label>
+      <input class="login-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="login-password">Password</label>
+      <div class="pw-wrapper">
+        <input class="login-input" id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+        <span class="pw-toggle" id="pw-toggle" onclick="togglePw()">👁</span>
+      </div>
+    </div>
+
+    <span class="login-forgot" onclick="showToast('Password reset link sent to your email!','📧')">Forgot password?</span>
+
+    <button class="login-btn" id="login-btn" onclick="doLogin()">
+      <span id="login-btn-text">Sign In →</span>
+    </button>
+
+    <div class="login-divider">or</div>
+
+    <button class="login-guest-btn" onclick="enterAsGuest()">
+      Continue as Guest →
+    </button>
+
+    <div class="login-error" id="login-error"></div>
+
+    <p class="login-footer-text">
+      Don't have an account? <a onclick="toggleLoginSignup()">Sign up here</a>
+    </p>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <div class="login-card" id="signup-card" style="display:none;">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏰</div>
+      <span class="login-brand-name">The Citadel</span>
+    </div>
+    <h2 class="login-title">Create account</h2>
+    <p class="login-sub">Join thousands of students mapping their college journey.</p>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-name">Full Name</label>
+      <input class="login-input" id="signup-name" type="text" placeholder="Your full name" autocomplete="name" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-email">Email Address</label>
+      <input class="login-input" id="signup-email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-password">Password</label>
+      <div class="pw-wrapper">
+        <input class="login-input" id="signup-password" type="password" placeholder="Create a password" autocomplete="new-password" />
+        <span class="pw-toggle" id="signup-pw-toggle" onclick="toggleSignupPw()">👁</span>
+      </div>
+    </div>
+
+    <div class="login-field">
+      <label class="login-label" for="signup-stream">Your Stream</label>
+      <select class="login-input" id="signup-stream" style="cursor:pointer;">
+        <option>Select your stream...</option>
+        <option>PCM (Science)</option>
+        <option>PCB (Science)</option>
+        <option>Commerce</option>
+        <option>Humanities</option>
+      </select>
+    </div>
+
+    <button class="login-btn" id="signup-btn" onclick="doSignup()">
+      <span id="signup-btn-text">Create Account →</span>
+    </button>
+
+    <div class="login-divider">or</div>
+
+    <button class="login-guest-btn" onclick="enterAsGuest()">
+      Continue as Guest →
+    </button>
+
+    <div class="login-error" id="signup-error"></div>
+
+    <p class="login-footer-text">
+      Already have an account? <a onclick="toggleLoginSignup()">Sign in here</a>
+    </p>
+  </div>
+</div>

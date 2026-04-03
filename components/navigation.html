@@ -1,0 +1,36 @@
+<!-- NAVIGATION COMPONENT -->
+<nav id="main-nav">
+  <div class="nav-brand" onclick="scrollToSection('hero')">
+    <div class="nav-brand-icon">🏰</div>
+    <span>The Citadel</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('streams')">Streams</a></li>
+    <li><a onclick="scrollToSection('steps')">Roadmap</a></li>
+    <li><a onclick="scrollToSection('counselling')">Counselling</a></li>
+    <li><a onclick="scrollToSection('ai-section')">AI Guide</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+      <span class="sun">☀️</span>
+      <span class="moon">🌙</span>
+    </button>
+    <button class="nav-counselling-btn" onclick="scrollToSection('counselling')">🗺️ Counselling Guide</button>
+    <button class="nav-cta" onclick="scrollToSection('ai-section')">Chat with AI →</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="scrollToSection('streams'); toggleMobileMenu()">Streams</a>
+  <a onclick="scrollToSection('steps'); toggleMobileMenu()">Roadmap</a>
+  <a onclick="scrollToSection('counselling'); toggleMobileMenu()">Counselling</a>
+  <a onclick="scrollToSection('ai-section'); toggleMobileMenu()">AI Guide</a>
+</div>

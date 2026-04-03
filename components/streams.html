@@ -1,0 +1,67 @@
+<!-- STREAMS SECTION -->
+<section id="streams">
+  <div class="section-content">
+    <h2 style="font-family: var(--ff-head); font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 1rem;">Choose Your Stream</h2>
+    <p style="text-align: center; color: var(--text-2); font-size: 1.05rem; max-width: 600px; margin: 0 auto 3rem;">Select your academic path and discover tailored roadmaps, exams, and career opportunities designed just for you.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+      <!-- PCM Stream -->
+      <div class="stream-card" onclick="selectStream('pcm')">
+        <div class="stream-card-header">
+          <div class="stream-card-icon">📐</div>
+          <div class="stream-card-title">PCM (Science)</div>
+        </div>
+        <div class="stream-card-desc">Physics, Chemistry, Maths. Perfect for engineering, medicine, and tech careers.</div>
+        <div>
+          <div class="sc-tag">JEE Main & Advanced</div>
+          <div class="sc-tag" style="margin-left: 0.5rem;">NEET</div>
+        </div>
+      </div>
+
+      <!-- PCB Stream -->
+      <div class="stream-card" onclick="selectStream('pcb')">
+        <div class="stream-card-header">
+          <div class="stream-card-icon">🧬</div>
+          <div class="stream-card-title">PCB (Science)</div>
+        </div>
+        <div class="stream-card-desc">Physics, Chemistry, Biology. Ideal for medical, pharmacy, and healthcare fields.</div>
+        <div>
+          <div class="sc-tag">NEET</div>
+          <div class="sc-tag" style="margin-left: 0.5rem;">AIIMS</div>
+        </div>
+      </div>
+
+      <!-- Commerce Stream -->
+      <div class="stream-card" onclick="selectStream('commerce')">
+        <div class="stream-card-header">
+          <div class="stream-card-icon">📊</div>
+          <div class="stream-card-title">Commerce</div>
+        </div>
+        <div class="stream-card-desc">Accounting, Economics, Business. Explore finance, law, and entrepreneurship paths.</div>
+        <div>
+          <div class="sc-tag">CA / IPMAT</div>
+          <div class="sc-tag" style="margin-left: 0.5rem;">CLAT</div>
+        </div>
+      </div>
+
+      <!-- Humanities Stream -->
+      <div class="stream-card" onclick="selectStream('humanities')">
+        <div class="stream-card-header">
+          <div class="stream-card-icon">📚</div>
+          <div class="stream-card-title">Humanities</div>
+        </div>
+        <div class="stream-card-desc">History, Geography, Civics. Discover careers in civil services, media, and social work.</div>
+        <div>
+          <div class="sc-tag">UPSC / SSC</div>
+          <div class="sc-tag" style="margin-left: 0.5rem;">Journalism</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #streams {
+    background: linear-gradient(180deg, #242928 0%, #1f2422 100%);
+  }
+</style>

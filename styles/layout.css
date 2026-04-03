@@ -1,0 +1,225 @@
+/* ============================================================
+   LAYOUT & SECTIONS
+   ============================================================ */
+
+/* Scroll bar */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 10000;
+  background: linear-gradient(90deg, var(--copper), var(--amber), var(--gold));
+  transition: width 0.1s;
+  box-shadow: 0 0 8px var(--amber-glow);
+}
+
+/* Sections */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem;
+  min-height: auto;
+}
+
+section::after {
+  display: none;
+}
+
+#hero::after {
+  display: none;
+}
+
+#hero {
+  padding-top: 130px;
+  padding-bottom: 6rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Spot decorations */
+.gspot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Atmosphere rings */
+.atm-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(135, 167, 179, 0.06);
+  animation: ringBreath 12s ease-in-out infinite;
+}
+
+.atm-ring-2 {
+  animation-delay: -4s;
+  animation-duration: 16s;
+}
+
+.atm-ring-3 {
+  animation-delay: -8s;
+  animation-duration: 20s;
+}
+
+@keyframes ringBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Parallax floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  mix-blend-mode: screen;
+  animation: orbFloat 14s ease-in-out infinite;
+}
+
+.orb-amber {
+  background: radial-gradient(circle, rgba(135, 167, 179, 0.22), transparent 70%);
+  animation-duration: 14s;
+}
+
+.orb-copper {
+  background: radial-gradient(circle, rgba(202, 228, 219, 0.18), transparent 70%);
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.orb-gold {
+  background: radial-gradient(circle, rgba(205, 199, 190, 0.15), transparent 70%);
+  animation-duration: 22s;
+  animation-delay: -10s;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.05);
+  }
+  50% {
+    transform: translate(-15px, 15px) scale(0.96);
+  }
+  75% {
+    transform: translate(10px, -10px) scale(1.02);
+  }
+}
+
+/* Section entrance animation */
+@keyframes sectionWipeIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.brochure-section-inner {
+  animation: sectionWipeIn 0.9s var(--ease-out) both;
+}
+
+/* Saturn divider */
+.saturn-divider {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.saturn-divider svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.saturn-divider.flip {
+  transform: scaleY(-1);
+}
+
+/* Saturn ring line */
+.saturn-ring-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(135, 167, 179, 0) 10%,
+    rgba(135, 167, 179, 0.4) 30%,
+    rgba(202, 228, 219, 0.6) 50%,
+    rgba(135, 167, 179, 0.4) 70%,
+    rgba(135, 167, 179, 0) 90%,
+    transparent 100%
+  );
+  animation: ringLineSweep 6s ease-in-out infinite;
+}
+
+@keyframes ringLineSweep {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleX(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Doodle canvas */
+#doodle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+[data-theme="light"] #doodle-canvas {
+  opacity: 0.25;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  section {
+    padding: 4rem 1.5rem;
+  }
+
+  #hero {
+    padding-top: 100px;
+    padding-bottom: 4rem;
+  }
+
+  .float-badge {
+    display: none;
+  }
+}

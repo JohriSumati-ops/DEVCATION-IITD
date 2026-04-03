@@ -1,0 +1,151 @@
+<!-- HERO SECTION -->
+<div class="h-slide" data-section="hero">
+  <section id="hero">
+    <div class="gspot" style="width:900px;height:900px;background:radial-gradient(circle,rgba(135,167,179,0.11),rgba(202,228,219,0.06) 50%,transparent 70%);top:-350px;left:-250px;"></div>
+    <div class="gspot" style="width:700px;height:700px;background:radial-gradient(circle,rgba(135,167,179,0.10),rgba(135,167,179,0.05) 55%,transparent 70%);bottom:-200px;right:-200px;"></div>
+    <div class="gspot" style="width:500px;height:500px;background:radial-gradient(circle,rgba(202,228,219,0.07),transparent 70%);top:55%;left:50%;transform:translate(-50%,-50%);"></div>
+
+    <div class="atm-ring" style="width:600px;height:600px;top:50%;left:75%;transform:translate(-50%,-50%);"></div>
+    <div class="atm-ring atm-ring-2" style="width:900px;height:900px;top:50%;left:75%;transform:translate(-50%,-50%);border-color:rgba(135,167,179,0.04);"></div>
+    <div class="orb orb-amber" style="width:400px;height:400px;top:5%;right:5%;opacity:0.7;"></div>
+    <div class="orb orb-copper" style="width:300px;height:300px;bottom:10%;left:5%;opacity:0.5;"></div>
+
+    <div class="float-badge">⚡ JEE Main → IITs / NITs</div>
+    <div class="float-badge">🩺 NEET → AIIMS / MBBS</div>
+    <div class="float-badge">⚖️ CLAT → Top NLUs</div>
+    <div class="float-badge">📊 IPMAT → IIM Indore</div>
+
+    <div class="section-content" style="text-align:center;">
+      <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>India's Sharpest Class 12 Counsellor</div>
+      <h1 class="hero-h1">Your Stream.<br><em>Your Future.</em><br><span class="hl-v">Your Plan.</span></h1>
+      <p class="hero-sub">The Citadel is an agentic AI-powered platform that helps students discover the right career paths beyond traditional exams like JEE and NEET. It provides structured guidance on exams, counselling processes, and next steps through a personalized, story-driven experience. By combining decision intelligence with an AI counselor, it transforms confusion into clear, actionable direction.</p>
+
+      <div class="hero-btns">
+        <button class="btn-main btn-filled" onclick="scrollToSection('streams')">🚀 Explore Streams</button>
+        <button class="btn-main btn-gold" onclick="scrollToSection('counselling')">🗺️ Counselling Guide</button>
+        <button class="btn-main btn-ghost" onclick="scrollToSection('ai-section')">Chat with AI →</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n" data-target="50">0<span>K+</span></div><div class="hstat-l">Students Guided</div></div>
+        <div class="hstat"><div class="hstat-n" data-target="95">0<span>%</span></div><div class="hstat-l">Success Rate</div></div>
+        <div class="hstat"><div class="hstat-n" data-target="4">0<span>.9★</span></div><div class="hstat-l">Platform Rating</div></div>
+        <div class="hstat"><div class="hstat-n" data-target="24">0<span>/7</span></div><div class="hstat-l">AI Support</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(247, 117, 117, 0.06);
+    border: 1px solid rgba(247, 117, 117, 0.25);
+    border-radius: 50px;
+    color: #f77575;
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f77575;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .hero-h1 {
+    font-family: var(--ff-head);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: #f77575;
+    text-shadow: 0 0 60px rgba(247, 117, 117, 0.3);
+  }
+
+  .hero-h1 .hl-v {
+    background: linear-gradient(135deg, #ffe194, #f77575);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-2);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 2rem;
+    background: rgba(34, 42, 40, 0.85);
+    border: 1px solid rgba(135, 167, 179, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(202, 228, 219, 0.06);
+  }
+
+  .hstat {
+    text-align: center;
+  }
+
+  .hstat-n {
+    font-family: var(--ff-head);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .hstat-l {
+    font-size: 0.85rem;
+    color: var(--text-2);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .hero-h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .hstat-n {
+      font-size: 1.5rem;
+    }
+  }
+</style>

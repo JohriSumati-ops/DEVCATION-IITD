@@ -1,0 +1,474 @@
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   ============================================================ */
+
+[data-theme="light"] .hstat-n {
+  background: linear-gradient(135deg, #f77575, #ffb085);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .sc-tag {
+  background: #fff3e4;
+  border-color: rgba(247, 117, 117, 0.15);
+}
+
+[data-theme="light"] body::after {
+  opacity: 0.1;
+}
+
+[data-theme="light"] .step-num {
+  color: rgba(247, 117, 117, 0.06);
+}
+
+[data-theme="light"] .modal-box {
+  background: var(--bg);
+  box-shadow: 0 24px 80px rgba(247, 117, 117, 0.12);
+}
+
+[data-theme="light"] .strat-box {
+  background: linear-gradient(135deg, rgba(255, 225, 148, 0.25), rgba(255, 176, 133, 0.18));
+  border-color: rgba(247, 117, 117, 0.2);
+}
+
+/* Light theme buttons */
+[data-theme="light"] .btn-filled {
+  background: linear-gradient(135deg, #f77575, #ffb085);
+  box-shadow: 0 4px 24px rgba(247, 117, 117, 0.3);
+}
+
+[data-theme="light"] .btn-filled:hover {
+  box-shadow: 0 8px 36px rgba(247, 117, 117, 0.45);
+}
+
+[data-theme="light"] .btn-gold {
+  background: linear-gradient(135deg, #ffe194, #ffb085);
+  color: #2a1a1a;
+  box-shadow: 0 4px 24px rgba(255, 225, 148, 0.3);
+}
+
+[data-theme="light"] .login-btn {
+  background: linear-gradient(135deg, #87a7b3, #cae4db);
+  box-shadow: 0 4px 24px rgba(135, 167, 179, 0.3);
+}
+
+[data-theme="light"] .nav-cta {
+  background: linear-gradient(135deg, #f77575, #ffb085);
+}
+
+[data-theme="light"] .c-tab.active {
+  background: linear-gradient(135deg, #f77575, #ffb085);
+  box-shadow: 0 4px 20px rgba(247, 117, 117, 0.25);
+}
+
+/* Light theme typography */
+[data-theme="light"] .hero-eyebrow {
+  color: #f77575;
+  border-color: rgba(247, 117, 117, 0.25);
+  background: rgba(247, 117, 117, 0.06);
+}
+
+[data-theme="light"] .hero-eyebrow-dot {
+  background: #f77575;
+}
+
+[data-theme="light"] .hero-h1 em {
+  color: #f77575;
+  text-shadow: 0 0 60px rgba(247, 117, 117, 0.3);
+}
+
+[data-theme="light"] .hero-h1 .hl-v {
+  background: linear-gradient(135deg, #ffe194, #f77575);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .s-label {
+  color: #f77575;
+}
+
+[data-theme="light"] .s-label::before {
+  background: linear-gradient(90deg, #f77575, #ffb085);
+}
+
+[data-theme="light"] .sc-btn:hover {
+  background: linear-gradient(135deg, #f77575, #ffb085);
+}
+
+/* Light theme navigation */
+[data-theme="light"] .nav-links a:hover {
+  color: #f77575;
+}
+
+[data-theme="light"] .nav-counselling-btn:hover {
+  border-color: #f77575;
+  color: #f77575;
+  background: rgba(247, 117, 117, 0.06);
+}
+
+[data-theme="light"] .theme-toggle:hover {
+  border-color: #f77575;
+}
+
+/* Light theme forms */
+[data-theme="light"] .login-input:focus {
+  border-color: #87a7b3;
+  box-shadow: 0 0 0 3px rgba(135, 167, 179, 0.12);
+}
+
+[data-theme="light"] .login-forgot:hover {
+  color: #87a7b3;
+}
+
+[data-theme="light"] .login-footer-text a {
+  color: #87a7b3;
+}
+
+/* Light theme cards */
+[data-theme="light"] .detail-card:hover {
+  border-color: rgba(247, 117, 117, 0.35);
+}
+
+[data-theme="light"] .c-card:hover {
+  border-color: rgba(247, 117, 117, 0.3);
+}
+
+[data-theme="light"] .stream-card {
+  background: #ffffff !important;
+  border-color: rgba(247, 117, 117, 0.12) !important;
+}
+
+[data-theme="light"] .stream-card:hover {
+  border-color: rgba(247, 117, 117, 0.38) !important;
+  box-shadow: 0 24px 60px rgba(247, 117, 117, 0.12), 0 0 0 1px rgba(247, 117, 117, 0.18) !important;
+}
+
+[data-theme="light"] .step-card {
+  background: #ffffff;
+  border-color: rgba(247, 117, 117, 0.1);
+}
+
+[data-theme="light"] .step-card:hover {
+  border-color: rgba(247, 117, 117, 0.28);
+}
+
+[data-theme="light"] .detail-card {
+  background: #ffffff;
+  border-color: rgba(247, 117, 117, 0.1);
+}
+
+[data-theme="light"] .c-card {
+  background: #ffffff;
+  border-color: rgba(247, 117, 117, 0.1);
+}
+
+/* Light theme boxes */
+[data-theme="light"] .cta-box {
+  background: #ffffff;
+  border-color: rgba(247, 117, 117, 0.22);
+  box-shadow: 0 0 60px rgba(247, 117, 117, 0.08);
+}
+
+[data-theme="light"] .ai-chat-box {
+  background: #ffffff;
+  border-color: rgba(247, 117, 117, 0.14);
+}
+
+[data-theme="light"] .ai-chat-topbar,
+[data-theme="light"] .chat-input-row {
+  background: #fff9f0;
+  border-color: rgba(247, 117, 117, 0.1);
+}
+
+[data-theme="light"] .chat-input {
+  background: #fff9f0;
+  border-color: rgba(247, 117, 117, 0.14);
+}
+
+/* Light theme badges */
+[data-theme="light"] .float-badge {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(247, 117, 117, 0.25);
+  box-shadow: 0 4px 20px rgba(247, 117, 117, 0.1);
+}
+
+[data-theme="light"] .counselling-intro {
+  background: linear-gradient(135deg, rgba(255, 225, 148, 0.2), rgba(255, 176, 133, 0.14));
+  border-color: rgba(247, 117, 117, 0.2);
+}
+
+[data-theme="light"] .strat-label {
+  color: #c05500;
+}
+
+/* Light theme nav */
+[data-theme="light"] nav {
+  background: rgba(255, 249, 240, 0.88);
+}
+
+[data-theme="light"] nav.scrolled {
+  background: rgba(255, 249, 240, 0.97);
+  box-shadow: 0 4px 40px rgba(247, 117, 117, 0.1), 0 1px 0 rgba(247, 117, 117, 0.1);
+}
+
+[data-theme="light"] .mobile-menu {
+  background: rgba(255, 249, 240, 0.97);
+}
+
+/* Light theme misc */
+[data-theme="light"] .sc-accent.sc-pcm {
+  background: linear-gradient(90deg, #f77575, #ffb085);
+}
+
+[data-theme="light"] .bubble-ai {
+  background: rgba(255, 225, 148, 0.18);
+  border-color: rgba(247, 117, 117, 0.15);
+}
+
+[data-theme="light"] .h-arrow {
+  background: rgba(255, 249, 240, 0.85);
+  border-color: rgba(247, 117, 117, 0.25);
+}
+
+[data-theme="light"] .h-arrow:hover {
+  border-color: #f77575;
+  color: #f77575;
+}
+
+[data-theme="light"] .scroll-bar {
+  background: linear-gradient(90deg, #f77575, #ffb085, #ffe194);
+}
+
+[data-theme="light"] .h-slide::after {
+  background: linear-gradient(to bottom, transparent, rgba(247, 117, 117, 0.4) 30%, rgba(255, 176, 133, 0.55) 50%, rgba(247, 117, 117, 0.4) 70%, transparent);
+}
+
+[data-theme="light"] .sdot {
+  background: rgba(247, 117, 117, 0.25);
+  border-color: rgba(247, 117, 117, 0.35);
+}
+
+[data-theme="light"] .sdot.active {
+  background: linear-gradient(90deg, #f77575, #ffb085);
+}
+
+[data-theme="light"] .d-title::before {
+  background: linear-gradient(to bottom, #f77575, #ffb085);
+}
+
+[data-theme="light"] .hero-stats {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(247, 117, 117, 0.18);
+  box-shadow: 0 8px 40px rgba(247, 117, 117, 0.1);
+}
+
+/* Light theme login page */
+[data-theme="light"] #login-page {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(135, 167, 179, 0.2), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 80% 70%, rgba(202, 228, 219, 0.18), transparent 65%),
+    linear-gradient(160deg, #f4f8f7 0%, #e8f2ef 60%, #deecea 100%);
+}
+
+[data-theme="light"] .modal-box {
+  background: #ffffff;
+  border-color: rgba(135, 167, 179, 0.2);
+}
+
+[data-theme="light"] .c-college-pill {
+  background: #fff3e4;
+  border-color: rgba(247, 117, 117, 0.14);
+}
+
+[data-theme="light"] .c-college-pill:hover {
+  background: rgba(247, 117, 117, 0.06);
+  border-color: rgba(247, 117, 117, 0.3);
+}
+
+[data-theme="light"] .qp-btn {
+  background: #fff3e4;
+  border-color: rgba(247, 117, 117, 0.14);
+}
+
+/* ============================================================
+   LIGHT THEME SECTION BACKGROUNDS
+   ============================================================ */
+
+[data-theme="light"] #hero {
+  background:
+    radial-gradient(circle 500px at 80% 20%, rgba(255, 225, 148, 0.35) 0%, transparent 70%),
+    radial-gradient(circle 400px at 10% 80%, rgba(144, 170, 203, 0.25) 0%, transparent 70%),
+    radial-gradient(circle 350px at 90% 80%, rgba(255, 176, 133, 0.25) 0%, transparent 70%),
+    linear-gradient(160deg, #fff9f0 0%, #fff3e4 60%, #fdecd6 100%);
+}
+
+[data-theme="light"] #streams {
+  background: linear-gradient(180deg, #fff3e4 0%, #fff9f0 100%);
+}
+
+[data-theme="light"] #steps {
+  background: linear-gradient(180deg, #fdecd6 0%, #fff3e4 100%);
+}
+
+[data-theme="light"] #pcm {
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 30%, rgba(247, 117, 117, 0.1), transparent 65%),
+    linear-gradient(180deg, #fff9f0 0%, #fff3e4 100%);
+}
+
+[data-theme="light"] #pcb {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 60%, rgba(144, 170, 203, 0.12), transparent 65%),
+    linear-gradient(180deg, #f5f8fc 0%, #eef3f8 100%);
+}
+
+[data-theme="light"] #commerce {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 60%, rgba(255, 225, 148, 0.18), transparent 65%),
+    linear-gradient(180deg, #fffdf0 0%, #fff9e0 100%);
+}
+
+[data-theme="light"] #humanities {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 40%, rgba(144, 170, 203, 0.15), transparent 65%),
+    linear-gradient(180deg, #f5f7fc 0%, #eef2f8 100%);
+}
+
+[data-theme="light"] #counselling {
+  background: linear-gradient(180deg, #fff3e4 0%, #fff9f0 100%);
+}
+
+[data-theme="light"] #exam-search {
+  background: linear-gradient(180deg, #fff3e4 0%, #fff9f0 100%);
+}
+
+[data-theme="light"] #ai-section {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(247, 117, 117, 0.08), transparent 65%),
+    linear-gradient(180deg, #fff9f0 0%, #fff3e4 100%);
+}
+
+[data-theme="light"] #cta {
+  background: linear-gradient(180deg, #fff3e4 0%, #fdecd6 100%);
+}
+
+[data-theme="light"] footer {
+  background: linear-gradient(180deg, #fdecd6 0%, #fde0c8 100%);
+}
+
+/* ============================================================
+   DARK THEME (DEFAULT) SECTION BACKGROUNDS
+   ============================================================ */
+
+[data-theme="dark"] #hero {
+  background:
+    radial-gradient(ellipse 150% 20% at 90% 20%, rgba(202, 228, 219, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 130% 14% at 87% 23%, rgba(135, 167, 179, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 110% 9% at 84% 27%, rgba(118, 97, 97, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 140% 18% at 10% 80%, rgba(202, 228, 219, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 120% 12% at 13% 82%, rgba(135, 167, 179, 0.07) 0%, transparent 55%),
+    radial-gradient(circle 380px at 84% 16%, rgba(135, 167, 179, 0.2) 0%, rgba(202, 228, 219, 0.12) 35%, transparent 70%),
+    radial-gradient(ellipse 55% 65% at -5% 50%, rgba(118, 97, 97, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 55% at 108% 90%, rgba(202, 228, 219, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 60%, rgba(205, 199, 190, 0.05) 0%, transparent 70%),
+    linear-gradient(160deg, #1c1f1e 0%, #151817 35%, #131615 65%, #1a1d1c 100%);
+}
+
+[data-theme="dark"] #streams {
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 50%, rgba(135, 167, 179, 0.08), transparent 70%),
+    linear-gradient(180deg, #242928 0%, #1f2422 100%);
+}
+
+[data-theme="dark"] #steps {
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 50%, rgba(202, 228, 219, 0.08), transparent 70%),
+    linear-gradient(180deg, #151817 0%, #1c1f1e 100%);
+}
+
+[data-theme="dark"] #pcm {
+  background:
+    radial-gradient(ellipse 80% 50% at 95% 30%, rgba(135, 167, 179, 0.1), transparent 65%),
+    linear-gradient(180deg, #1f2422 0%, #242928 100%);
+}
+
+[data-theme="dark"] #pcb {
+  background:
+    radial-gradient(ellipse 70% 60% at 5% 70%, rgba(202, 228, 219, 0.08), transparent 65%),
+    linear-gradient(180deg, #151817 0%, #1c1f1e 100%);
+}
+
+[data-theme="dark"] #commerce {
+  background:
+    radial-gradient(ellipse 75% 55% at 90% 60%, rgba(135, 167, 179, 0.08), transparent 65%),
+    linear-gradient(180deg, #1f2422 0%, #242928 100%);
+}
+
+[data-theme="dark"] #humanities {
+  background:
+    radial-gradient(ellipse 65% 60% at 15% 40%, rgba(202, 228, 219, 0.08), transparent 65%),
+    linear-gradient(180deg, #151817 0%, #1c1f1e 100%);
+}
+
+[data-theme="dark"] #counselling {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(135, 167, 179, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 60% at 20% 80%, rgba(202, 228, 219, 0.06), transparent 65%),
+    linear-gradient(180deg, #1c1f1e 0%, #242928 100%);
+}
+
+[data-theme="dark"] #exam-search {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%, rgba(135, 167, 179, 0.06), transparent 65%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+}
+
+[data-theme="dark"] #ai-section {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(202, 228, 219, 0.1), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 85% 80%, rgba(135, 167, 179, 0.07), transparent 65%),
+    linear-gradient(180deg, #151817 0%, #1c1f1e 100%);
+}
+
+[data-theme="dark"] #cta {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 100%, rgba(135, 167, 179, 0.12), transparent 65%),
+    linear-gradient(180deg, #1c1f1e 0%, #1f2422 100%);
+}
+
+[data-theme="dark"] footer {
+  background: linear-gradient(180deg, #151817 0%, #111413 100%);
+}
+
+[data-theme="dark"] #hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(202, 228, 219, 0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 10%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 65%, rgba(255, 255, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 55%, rgba(135, 167, 179, 0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 80%, rgba(255, 255, 255, 0.18) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 30%, rgba(202, 228, 219, 0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 45%, rgba(255, 255, 255, 0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 8%, rgba(255, 255, 255, 0.28) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 42%, rgba(118, 97, 97, 0.28) 0%, transparent 100%);
+  opacity: 0.9;
+  animation: starTwinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.75;
+  }
+}

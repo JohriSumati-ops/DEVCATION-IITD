@@ -1,0 +1,162 @@
+/* ============================================================
+   VARIABLES & THEME SYSTEM
+   ============================================================ */
+
+/* Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* VINTAGE palette — #CAE4DB (mint), #CDC7BE (warm gray), #87A7B3 (slate blue), #766161 (mauve) */
+  --bg:        #1c1f1e;
+  --bg2:       #242928;
+  --bg3:       #151817;
+  --surface:   #2a302e;
+  --surface2:  #323a38;
+  --border:    rgba(135,167,179,0.18);
+  --border-h:  rgba(135,167,179,0.40);
+  --text:      #e8f0ee;
+  --text-2:    #a8bab6;
+  --text-3:    #6a7a76;
+  --nav-bg:    rgba(28,31,30,0.88);
+  --nav-bg-s:  rgba(21,24,23,0.97);
+  --modal-bg:  rgba(5,8,7,0.88);
+  --grain-op:  0.22;
+
+  /* VINTAGE accent palette */
+  --amber:     #87a7b3;
+  --amber-d:   #6a8a98;
+  --amber-glow:rgba(135,167,179,0.22);
+  --copper:    #cae4db;
+  --copper-d:  #a8c8be;
+  --rust:      #766161;
+  --gold:      #cdc7be;
+  --gold-d:    #b0aaa0;
+  --cream:     #e8f0ee;
+  --violet:    #87a7b3;
+  --violet-d:  #6a8a98;
+  --teal:      #cae4db;
+  --green:     #87a7b3;
+  --sky:       #cdc7be;
+
+  /* Typography */
+  --ff-head:   'Playfair Display', serif;
+  --ff-body:   'Space Grotesk', sans-serif;
+  --ff-mono:   'DM Mono', monospace;
+
+  /* Easing functions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-back:   cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============ LIGHT THEME — SOFT palette ============ */
+/* SOFT: #FFE194 (warm yellow), #FFB085 (peach), #90AACB (muted blue), #F77575 (coral) */
+[data-theme="light"] {
+  --bg:        #fff9f0;
+  --bg2:       #fff3e4;
+  --bg3:       #fdecd6;
+  --surface:   #ffffff;
+  --surface2:  #fff6ec;
+  --border:    rgba(247,117,117,0.15);
+  --border-h:  rgba(247,117,117,0.35);
+  --text:      #2a1a1a;
+  --text-2:    #7a4a3a;
+  --text-3:    #c09a88;
+  --nav-bg:    rgba(255,249,240,0.88);
+  --nav-bg-s:  rgba(255,249,240,0.97);
+  --modal-bg:  rgba(0,0,0,0.45);
+  --grain-op:  0.12;
+
+  /* SOFT accent overrides */
+  --amber:     #f77575;
+  --amber-d:   #e05555;
+  --amber-glow:rgba(247,117,117,0.20);
+  --copper:    #ffb085;
+  --copper-d:  #e8905a;
+  --rust:      #e05555;
+  --gold:      #ffe194;
+  --gold-d:    #f5cc60;
+  --cream:     #fff9f0;
+  --violet:    #90aacb;
+  --violet-d:  #6a8ab0;
+  --teal:      #7a9ab8;
+  --green:     #88b8a0;
+  --sky:       #90aacb;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: var(--grain-op, 0.35);
+  mix-blend-mode: overlay;
+}
+
+/* Body transitions */
+body,
+nav,
+section,
+.stream-card,
+.step-card,
+.detail-card,
+.c-card,
+.modal-box,
+.ai-chat-box,
+.chat-input,
+.bubble-ai,
+.surface,
+.surface2,
+footer,
+.cta-box,
+.strat-box,
+.c-colleges-grid,
+.c-college-pill,
+.qp-btn,
+.quick-prompts,
+.ai-chat-topbar,
+.chat-input-row,
+.counselling-intro,
+.float-badge,
+.nav-brand,
+.mobile-menu {
+  transition: background-color 0.4s var(--ease-out),
+              border-color 0.4s var(--ease-out),
+              color 0.3s var(--ease-out),
+              box-shadow 0.4s var(--ease-out);
+}
+
+/* Ambient flowing body backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 30%,  rgba(135,167,179,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 70%,  rgba(202,228,219,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 50% 10%,  rgba(118,97,97,0.04) 0%, transparent 70%);
+  animation: ambientDrift 25s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+  0%   { transform: scale(1) translate(0, 0); }
+  33%  { transform: scale(1.04) translate(-15px, 10px); }
+  66%  { transform: scale(0.98) translate(10px, -8px); }
+  100% { transform: scale(1.02) translate(-5px, 15px); }
+}
+
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
