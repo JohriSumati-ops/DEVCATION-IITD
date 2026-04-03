@@ -17,7 +17,7 @@
 ## 📁 Project Structure
 
 ```
-outputs/
+DEVCATION IITD/
 ├── index.html                 # Main entry point (component loader)
 ├── styles/
 │   ├── variables.css          # CSS variables, theme system, reset
